@@ -12,7 +12,8 @@ from django.views.decorators.csrf import csrf_exempt
 from .models import UserProfile
 
 # Simple HMAC token (not JWT). For production, use django-rest-framework-simplejwt.
-SECRET = b'anemia-auth-secret'
+import os
+SECRET = os.environ.get('AUTH_SECRET', 'anemia-auth-secret').encode()
 
 
 def _make_token(user_id: int, minutes: int = 60 * 24) -> str:
